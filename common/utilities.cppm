@@ -1,0 +1,47 @@
+export module utilities;
+
+import std;
+
+export using f32 = float;
+export using f64 = double;
+ 
+export using usize = std::size_t;
+ 
+export using i8 = std::int8_t;
+export using i16 = std::int16_t;
+export using i32 = std::int32_t;
+export using i64 = std::int64_t;
+ 
+export using u8 = std::uint8_t;
+export using u16 = std::uint16_t;
+export using u32 = std::uint32_t;
+export using u64 = std::uint64_t;
+
+namespace util {
+    export enum class FileError { NotFound, ReadFailed };
+
+    export auto read_file(const std::filesystem::path& path) -> std::expected<std::string, FileError> {
+        if (!std::filesystem::exists(path)) {
+            return std::unexpected(FileError::NotFound);
+        }
+        
+        std::ifstream file(path, std::ios::binary);
+        if (!file) {
+            return std::unexpected(FileError::ReadFailed);
+        }
+
+        std::string content(std::filesystem::file_size(path), '\0');
+        if (!file.read(content.data(), content.size())) {
+            return std::unexpected(FileError::ReadFailed);
+        }
+        
+        return content;
+    }
+
+    export auto read_input(u32 day) -> std::expected<std::string, FileError> {
+        std::filesystem::path file_path = 
+            std::filesystem::current_path() / std::format("day{}", day) / "input.txt";
+
+        return read_file(file_path);
+    }
+}
