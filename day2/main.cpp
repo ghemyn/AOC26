@@ -43,16 +43,20 @@ auto part2(const std::string& input) -> u64 {
             }
         }
 
-        if(--colors[chosen_color] == 0) {
-            colors.erase(chosen_color);
-        }
-
         i += max_jump;
+
+        --colors[chosen_color]; // guaranteed to end up as >= 0
+
+        // repeatedly jump to the next occurrence of the chosen color in 
+        // the pattern because that is guaranteed to be the next farthest 
+        // jump we can make for that color
+        i += PATTERN.size() * colors[chosen_color];
+        colors.erase(chosen_color);
     }
 
     return i;
 }
 
 auto main() -> i32 {
-    util::run_day(DAY_NUMBER, part1, part2);
+    util::run_day(2, part1, part2);
 }
