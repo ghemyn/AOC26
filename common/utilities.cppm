@@ -1,3 +1,5 @@
+module;
+#include <string_view>
 export module utilities;
 
 import std;
@@ -56,8 +58,8 @@ namespace util {
 
     export auto run_day(
         u32 day, 
-        const std::function<u64(const std::string& input)>& part1,
-        const std::function<u64(const std::string& input)>& part2
+        const std::function<u64(const std::string&)>& part1,
+        const std::function<u64(const std::string&)>& part2
     ) {
         auto read_result = util::read_input(day);
     
@@ -72,5 +74,14 @@ namespace util {
 
         auto [ans2, dur2] = util::run_and_time(part2, input);
         std::println("Part 2: {}, took: {:.6f}ms", ans2, dur2);
+    }
+
+    template <typename T>
+    concept StringLike = requires(const T& s) {
+        std::basic_string_view{s};
+    };
+
+    export auto trim(const StringLike auto& str, char delimiter) -> std::string_view {
+        return std::string_view(str.begin(), str.begin() + str.find_first_of(delimiter));
     }
 }

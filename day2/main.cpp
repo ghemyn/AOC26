@@ -5,8 +5,8 @@ import utilities;
 
 constexpr std::string_view PATTERN{"roygbv"};
 
-auto part1(const std::string& input) -> u64 {
-    std::string_view input_view(input.begin(), input.begin() + input.find_first_of('\n'));
+u64 part1(const std::string& input) {
+    std::string_view input_view = util::trim(input, '\n');
 
     u64 i = 0;
     for (const auto& c : input_view) {
@@ -18,8 +18,8 @@ auto part1(const std::string& input) -> u64 {
     return i;
 }
 
-auto part2(const std::string& input) -> u64 {
-    std::string_view input_view(input.begin(), input.begin() + input.find_first_of('\n'));
+u64 part2(const std::string& input) {
+    std::string_view input_view = util::trim(input, '\n');
 
     std::unordered_map<char, i32> colors{};
     for (const auto& c : input_view) {
@@ -57,6 +57,6 @@ auto part2(const std::string& input) -> u64 {
     return i;
 }
 
-auto main() -> i32 {
-    util::run_day(2, part1, part2);
+i32 main() {
+    util::run_day(DAY_NUMBER, part1, part2);
 }
