@@ -44,4 +44,13 @@ namespace util {
 
         return read_file(file_path);
     }
+
+    export auto run_and_time(const std::function<u64(const std::string& input)>& fn, const std::string& input) -> std::pair<u64, f64> {
+        auto start = std::chrono::high_resolution_clock::now();
+        u64 res = fn(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        auto dur = std::chrono::duration<f64>(end-start).count() * 1000.0;
+        
+        return std::make_pair(res, dur);
+    }
 }
