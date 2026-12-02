@@ -1,0 +1,21 @@
+get_filename_component(DAY_DIRECTORY_NAME "${CMAKE_CURRENT_SOURCE_DIR}" NAME)
+if(NOT DAY_DIRECTORY_NAME MATCHES "^day([0-9]+)$")
+    message(FATAL_ERROR "Expected day directory name like day1, got '${DAY_DIRECTORY_NAME}'")
+endif()
+set(DAY_NUMBER "${CMAKE_MATCH_1}")
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_MODULE_STD ON)
+set(CMAKE_BUILD_TYPE Release)
+
+add_executable(${PROJECT_NAME} main.cpp)
+target_compile_definitions(${PROJECT_NAME} PRIVATE DAY_NUMBER=${DAY_NUMBER})
+
+target_sources(${PROJECT_NAME} PRIVATE
+    FILE_SET CXX_MODULES
+    BASE_DIRS "${CMAKE_CURRENT_LIST_DIR}"
+    FILES "${CMAKE_CURRENT_LIST_DIR}/utilities.cppm"
+)

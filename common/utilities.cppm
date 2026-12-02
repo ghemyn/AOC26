@@ -18,9 +18,9 @@ export using u32 = std::uint32_t;
 export using u64 = std::uint64_t;
 
 namespace util {
-    export enum class FileError { NotFound, ReadFailed };
+    enum class FileError { NotFound, ReadFailed };
 
-    export auto read_file(const std::filesystem::path& path) -> std::expected<std::string, FileError> {
+    auto read_file(const std::filesystem::path& path) -> std::expected<std::string, FileError> {
         if (!std::filesystem::exists(path)) {
             return std::unexpected(FileError::NotFound);
         }
@@ -45,12 +45,32 @@ namespace util {
         return read_file(file_path);
     }
 
-    export auto run_and_time(const std::function<u64(const std::string& input)>& fn, const std::string& input) -> std::pair<u64, f64> {
+    auto run_and_time(const std::function<u64(const std::string& input)>& fn, const std::string& input) -> std::pair<u64, f64> {
         auto start = std::chrono::high_resolution_clock::now();
         u64 res = fn(input);
         auto end = std::chrono::high_resolution_clock::now();
         auto dur = std::chrono::duration<f64>(end-start).count() * 1000.0;
         
         return std::make_pair(res, dur);
+    }
+
+    export auto run_day(
+        u32 day, 
+        const std::function<u64(const std::string& input)>& part1,
+        const std::function<u64(const std::string& input)>& part2
+    ) {
+        auto read_result = util::read_input(day);
+    
+        if (!read_result) {
+            std::println("Error reading file: {}", static_cast<i32>(read_result.error()));
+        }
+
+        const auto& input = read_result.value();
+
+        auto [ans1, dur1] = util::run_and_time(part1, input);
+        std::println("Part 1: {}, took: {:.6f}ms", ans1, dur1);
+
+        auto [ans2, dur2] = util::run_and_time(part2, input);
+        std::println("Part 2: {}, took: {:.6f}ms", ans2, dur2);
     }
 }

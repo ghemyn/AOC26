@@ -53,20 +53,6 @@ auto part2(const std::string& input) -> u64 {
     return i;
 }
 
-
-
 auto main() -> i32 {
-    auto read_result = util::read_input(2);
-    
-    if (!read_result) {
-        std::println("Error reading file: {}", static_cast<i32>(read_result.error()));
-    }
-
-    const auto& input = read_result.value();
-
-    auto [ans1, dur1] = util::run_and_time(part1, input);
-    std::println("Part 1: {}, took: {:.6f}ms", ans1, dur1);
-
-    auto [ans2, dur2] = util::run_and_time(part2, input);
-    std::println("Part 2: {}, took: {:.6f}ms", ans2, dur2);
+    util::run_day(DAY_NUMBER, part1, part2);
 }

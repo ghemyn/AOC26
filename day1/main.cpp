@@ -59,16 +59,6 @@ auto part2(const std::string& input) -> u64 {
     return product;
 }
 
-
 auto main() -> int {
-    auto read_result = util::read_input(1);
-    
-    if (!read_result) {
-        std::println("Error reading file: {}", static_cast<int>(read_result.error()));
-    }
-
-    const auto& input = read_result.value();
-  
-    std::println("Part 1: {}", part1(input));
-    std::println("Part 2: {}", part2(input));
+    util::run_day(DAY_NUMBER, part1, part2);
 }
