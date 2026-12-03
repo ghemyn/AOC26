@@ -115,17 +115,6 @@ u64 part2(const std::string& input) {
                 continue;
             }
 
-            t = dx;
-            dx = -dy;
-            dy = t;
-
-            i32 nx0 = x3+dx;
-            i32 ny0 = y3+dy;
-
-            if(x0 != nx0 || y0 != ny0) {
-                continue;
-            }
-
             usize sqhash = hash_square(x0, y0, x1, y1, x2, y2, x3, y3);
             if(squares.contains(sqhash)) {
                 continue;
