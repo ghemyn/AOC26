@@ -1,5 +1,4 @@
 module;
-#include <string_view>
 export module utilities;
 
 import std;
@@ -80,12 +79,13 @@ namespace util {
     concept StringLike = requires(const T& s) {
         std::basic_string_view{s};
     };
-    template <typename T>
-    concept NumberLike = requires(const T& s) {
-        static_cast<f64>(s);
-    };
 
     export auto trim(const StringLike auto& str, char delimiter) -> std::string_view {
         return std::string_view(str.begin(), str.begin() + str.find_first_of(delimiter));
+    }
+
+    export template <std::integral T>
+    auto div_ceil(T a, T b) -> T {
+        return static_cast<T>(1 + ((a - 1) / b));
     }
 }
