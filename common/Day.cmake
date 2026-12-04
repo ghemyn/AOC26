@@ -19,3 +19,33 @@ target_sources(${PROJECT_NAME} PRIVATE
     BASE_DIRS "${CMAKE_CURRENT_LIST_DIR}"
     FILES "${CMAKE_CURRENT_LIST_DIR}/utilities.cppm"
 )
+
+# AI-generated optimization flags:
+# 1. Enable Interprocedural Optimization (LTO / ThinLTO)
+include(CheckIPOSupported)
+check_ipo_supported(RESULT lto_supported OUTPUT lto_error)
+
+if(lto_supported)
+    set_property(TARGET ${PROJECT_NAME} PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
+endif()
+
+# 2. Hide symbols by default to allow more aggressive inlining and smaller binaries
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+)
+
+# 3. CPU-specific instruction tuning (-march=native)
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag("-march=native" HAS_MARCH_NATIVE)
+if(HAS_MARCH_NATIVE)
+    target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:-march=native>)
+endif()
+
+# 4. Safe floating-point & unrolling tweaks (No -ffast-math)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:-fno-math-errno>
+        $<$<CONFIG:Release>:-fno-trapping-math>
+    )
+endif()
