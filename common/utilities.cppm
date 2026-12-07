@@ -88,4 +88,31 @@ namespace util {
     auto div_ceil(T a, T b) -> T {
         return static_cast<T>(1 + ((a - 1) / b));
     }
+
+    export template <std::integral T>
+    auto sv_to_num(std::string_view sv) -> T {
+        T val{};
+
+        auto [ptr, ec] = std::from_chars(sv.data(), sv.data() + sv.size(), val);
+
+        if (ec == std::errc()) {
+            return val;
+        } else {
+            if (ec == std::errc::invalid_argument) {
+                std::println("invalid argument during parsing string_view: {}", sv);
+            } else if (ec == std::errc::result_out_of_range) {
+                std::println("result out of range during parsing string_view: {}", sv);
+            } else {
+                std::println("unknown error during parsing string_view: {}", sv);
+            }
+
+            return 0;
+        }
+    }
+
+    export auto is_numeric(std::string_view sv) {
+        return std::ranges::all_of(sv, [](char c){
+            return std::isdigit(c);
+        });
+    }
 }
